@@ -1,0 +1,26 @@
+---
+title: luv island
+---
+
+## Load the data
+
+```{python}
+import pandas as pd
+from plotnine import ggplot, aes, geom_bar
+
+url = "https://github.com/isabelizimm/love-island-data/raw/main/data/love_island_contestants.parquet"
+df = pd.read_parquet(url)
+df.head()
+```
+
+## Bombshells vs OG islanders
+
+```{python}
+df["og_or_bombshell"].value_counts(dropna=False)
+```
+
+```{python}
+ggplot(df, aes(x="og_or_bombshell")) + geom_bar()
+```
+
+There are 541 bombshells and 310 OG islanders across 851 contestants from all countries and seasons.
